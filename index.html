@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音乐数据可视化 · 综合分析平台</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f4efe3;
+      color: #3b3325;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* 顶部导航栏 */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 64px;
+      background: #fbf8f1;
+      border-bottom: 1px solid #e3dac5;
+      flex-shrink: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-brand .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background: #bf4d38;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      color: #fbf8f1;
+      box-shadow: 2px 2px 0 rgba(59,51,37,.15);
+    }
+
+    .nav-brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      color: #3b3325;
+    }
+
+    .nav-brand p {
+      font-size: 11px;
+      color: #94896f;
+      margin-top: 2px;
+      letter-spacing: 1px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-tab {
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #94896f;
+      background: transparent;
+      border: 1px solid #e3dac5;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+    }
+
+    .nav-tab:hover {
+      color: #3b3325;
+      background: rgba(191,77,56,.06);
+      border-color: #bf4d38;
+    }
+
+    .nav-tab.active {
+      color: #fbf8f1;
+      background: #bf4d38;
+      border-color: #bf4d38;
+    }
+
+    /* iframe 容器 */
+    .content {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-brand">
+      <div></div>
+      <div>
+        <h1></h1>
+        <p></p>
+      </div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-page="tide">乐潮宏观时空</button>
+      <button class="nav-tab" data-page="qq">QQ音乐巅峰榜</button>
+      <button class="nav-tab" data-page="spotify">Spotify音频特征</button>
+    </div>
+  </nav>
+
+  <div class="content">
+    <iframe class="page active" id="page-tide" src="hw_visualize-main/web/index.html?v=2"></iframe>
+    <iframe class="page" id="page-qq" src="qq/qq/index.html"></iframe>
+    <iframe class="page" id="page-spotify" src="spotify/spotify/spotify.html"></iframe>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.nav-tab');
+    const pages = document.querySelectorAll('.page');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.page;
+
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        pages.forEach(p => {
+          p.classList.toggle('active', p.id === `page-${target}`);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

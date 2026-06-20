@@ -1,0 +1,206 @@
+/* 乐潮 MusicTide · 暖纸色编辑风设计语言
+   色彩与 src/theme.js 保持一致：纸面 #f4efe3 / 墨 #3b3325 / 陶土红 #bf4d38 */
+:root {
+  --paper: #f4efe3;
+  --panel: #fbf8f1;
+  --line: #e3dac5;
+  --ink: #3b3325;
+  --muted: #94896f;
+  --accent: #bf4d38;
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+body {
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(217,161,59,.10), transparent),
+    radial-gradient(900px 400px at 0% 110%, rgba(84,113,143,.08), transparent),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- 顶栏 ---------- */
+#header {
+  height: 62px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+#brand { display: flex; align-items: center; gap: 12px; }
+#seal {
+  width: 38px; height: 38px;
+  background: var(--accent);
+  color: #fbf8f1;
+  font-family: var(--serif);
+  font-size: 22px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 rgba(59,51,37,.15);
+}
+#brand h1 { font-family: var(--serif); font-size: 21px; letter-spacing: 2px; line-height: 1.1; }
+#brand h1 span { font-size: 12px; font-family: var(--sans); color: var(--muted); letter-spacing: 1px; font-weight: 400; }
+#brand p { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+
+#scope-hint {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+#scope-hint b { color: var(--accent); font-weight: 600; }
+
+#controls { display: flex; align-items: center; gap: 18px; }
+.control-group { display: flex; align-items: center; gap: 8px; }
+.control-group > label { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+
+#genre-chips { display: flex; gap: 6px; }
+.chip {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: all .15s;
+}
+.chip.active {
+  color: #fbf8f1;
+  border-color: transparent;
+  background: var(--accent);
+}
+
+#metric-select {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-family: var(--sans);
+}
+#reset-btn {
+  background: none;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 5px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: var(--sans);
+}
+#reset-btn:hover { background: var(--accent); color: #fbf8f1; }
+
+/* ---------- 主网格 ---------- */
+#grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 23fr 26fr 19fr 32fr;
+  grid-template-rows: 40fr 15fr 45fr;
+  grid-template-areas:
+    "profile  geo      geo      disc"
+    "timeline timeline matrix   matrix"
+    "river    river    scatter  lifecycle";
+  gap: 10px;
+  padding: 10px;
+}
+#panel-profile   { grid-area: profile; }
+#panel-geo       { grid-area: geo; }
+#panel-disc      { grid-area: disc; }
+#panel-timeline  { grid-area: timeline; }
+#panel-matrix    { grid-area: matrix; }
+#panel-river     { grid-area: river; }
+#panel-scatter   { grid-area: scatter; }
+#panel-lifecycle { grid-area: lifecycle; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(59,51,37,.06);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.panel h2 {
+  flex: none;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 9px 14px 7px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.panel h2 small {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tag {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 3px;
+  letter-spacing: 2px;
+  align-self: center;
+}
+.tag-cn { color: var(--accent); background: rgba(191,77,56,.10); border: 1px solid rgba(191,77,56,.25); }
+.tag-gl { color: #54718f; background: rgba(84,113,143,.10); border: 1px solid rgba(84,113,143,.25); }
+
+.chart { flex: 1; min-height: 0; }
+
+/* ---------- 城市画像（纯 DOM 排版） ---------- */
+#profile-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 7px 14px 6px; overflow: hidden; }
+#profile-place { display: flex; align-items: baseline; gap: 8px; }
+#profile-place .name { font-family: var(--serif); font-size: 20px; font-weight: 700; }
+#profile-place .range { font-size: 11px; color: var(--muted); }
+
+#kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+  margin: 5px 0;
+}
+.kpi { border-top: 2px solid var(--line); padding-top: 2px; }
+.kpi .v { font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kpi .l { font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; }
+.kpi .d { font-weight: 600; }
+.kpi .d.up { color: var(--accent); }
+.kpi .d.down { color: #54718f; }
+
+#track-list { flex: 1; min-height: 0; overflow: hidden; border-top: 1px solid var(--line); padding-top: 5px; }
+#track-list .sec { font-size: 10px; color: var(--muted); letter-spacing: 2px; margin-bottom: 3px; }
+.trk { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+.trk .no { font-family: var(--serif); font-size: 13px; color: var(--muted); width: 14px; text-align: center; }
+.trk .meta { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trk .meta .t { font-size: 12px; }
+.trk .meta .a { font-size: 10.5px; color: var(--muted); }
+.trk .bar { width: 74px; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; flex: none; }
+.trk .bar i { display: block; height: 100%; border-radius: 2px; }
+.trk .pv { font-size: 10.5px; color: var(--muted); width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
